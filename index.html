@@ -103,12 +103,26 @@ body{background:radial-gradient(ellipse at 50% -20%,#273458 0%,#080c20 65%);back
 }
 @media(prefers-reduced-motion:reduce){.bossface,.retryHero{animation:none!important}}
 
-</style></head><body><main id="app" data-mode="menu"><div class="top"><div class="brand">YOYO <span>RESCUE HEROES</span></div><button class="pill" id="home">🏠 Home</button></div><div class="hud hidden" id="hud"><div class="pill" id="level">Forest</div><div class="progress"><div class="bar" id="progress"></div></div><div class="pill" id="stars"><span id="starCount">⭐ 0/10</span><small id="starGoal">Need 8</small></div><div class="pill" id="scoreHud"><span class="scoreLabel">Score</span><span id="scoreValue" aria-label="Total score">0</span></div><div class="pill" id="lifeHud"><span class="lifeLabel">Lives</span><span id="heroLives" role="status" aria-label="3 lives remaining">❤️❤️❤️</span></div></div>
+
+/* Maths difficulty selection */
+.difficultyPanel{display:flex;flex-direction:column;gap:7px;min-width:0}
+.difficultyTitle{margin:0;text-align:center;font-size:15px;font-weight:850;color:#e7efff}
+.difficultyButtons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.difficultyButton{border:1px solid #647ba6;border-radius:9px;background:#1a294a;color:#dbe6ff;font-size:13px;font-weight:800;padding:10px 3px;min-width:0;white-space:nowrap}
+.difficultyButton[aria-pressed="true"]{background:#ffdc63;color:#242036;border-color:#fff2b1;box-shadow:0 2px 0 #a66e18}
+.difficultyHelp{color:#bdccee;font-size:12px;text-align:center;line-height:1.25;margin:0;min-height:30px}
+#app:not([data-mode="menu"]) .difficultyPanel{display:none}
+#level{white-space:nowrap}
+#modeTag{display:inline-block;margin-left:5px;color:#ffe37c;font-size:12px;font-weight:850}
+@media(min-width:800px) and (max-height:650px){.difficultyPanel{gap:4px}.difficultyTitle{font-size:13px}.difficultyButton{font-size:11px;padding:6px 2px}.difficultyHelp{font-size:11px;min-height:20px}.heroPanel{gap:8px}}
+@media(max-width:799px){#app[data-mode="menu"] .heroPanel{gap:10px}.difficultyPanel{padding:8px 9px;background:#162644;border:1px solid #405781;border-radius:13px}.difficultyTitle{text-align:left}.difficultyHelp{min-height:0}.difficultyButton{font-size:14px}}
+@media(max-width:500px){#modeTag{font-size:10px;margin-left:3px}.hud #level{white-space:normal}}
+</style></head><body><main id="app" data-mode="menu"><div class="top"><div class="brand">YOYO <span>RESCUE HEROES</span></div><button class="pill" id="home">🏠 Home</button></div><div class="hud hidden" id="hud"><div class="pill" id="level"><span id="levelName">Forest</span><span id="modeTag">Easy</span></div><div class="progress"><div class="bar" id="progress"></div></div><div class="pill" id="stars"><span id="starCount">⭐ 0/10</span><small id="starGoal">Need 8</small></div><div class="pill" id="scoreHud"><span class="scoreLabel">Score</span><span id="scoreValue" aria-label="Total score">0</span></div><div class="pill" id="lifeHud"><span class="lifeLabel">Lives</span><span id="heroLives" role="status" aria-label="3 lives remaining">❤️❤️❤️</span></div></div>
 <div class="stage" id="stage"><canvas id="canvas" width="960" height="540" aria-label="Adventure game"></canvas>
 <section class="screen cover" id="menu"><h1 class="title">YOYO &amp; THE<br><em>FLYING PILLOWS</em></h1><p class="sub">Jump onto platforms and collect at least 8 of 10 stars to unlock each boss. Three lives per level!</p><button class="primary" id="start">▶ Play adventure</button></section>
 <section class="screen boss hidden" id="boss"><div class="bosshead"><div id="bossface" class="bossface"><canvas id="bossPortrait" width="420" height="380" aria-label="Boss portrait"></canvas></div><div><h2 id="bossname"></h2><div class="bossHealthLabel">Boss health</div><div class="hearts" id="hearts"></div></div></div><div class="question" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" role="status">Tap the correct answer!</div><div id="playerHit" class="hidden">−1 LIFE</div></section>
 <section class="screen starGate hidden" id="starGate"><div class="starDots" id="gateStars"></div><h2>Collect more stars!</h2><div id="gateCount" class="gateCount"></div><p class="sub" id="gateMessage"></p><div class="gateActions"><button class="primary" id="collectMore">Continue collecting</button><button class="secondary" id="restartStars">Restart level</button></div></section><section class="screen retry hidden" id="retry"><canvas class="retryHero" id="retryPortrait" width="200" height="175" aria-label="Your hero"></canvas><h2>No lives left!</h2><p class="sub" id="retryMessage">Try the level again with three fresh lives.</p><button class="primary" id="retryButton">Retry level</button></section><section class="screen win hidden" id="win"><div class="trophy">🏆</div><h2>HEROES WIN!</h2><p class="sub">You saved the day using your maths powers!</p><div class="stats" id="stats"></div><button class="primary" id="again">Play again</button></section></div>
-<aside class="heroPanel" aria-label="Hero selection"><div class="sectionLabel" id="choose">Choose your hero</div><div class="select" id="heroes"></div></aside><div class="controls hidden" id="controls"><button class="ctrl" id="left">◀ Back</button><button class="ctrl" id="right">▶ Go</button><button class="ctrl jump" id="jump">⬆ JUMP</button></div><p class="hint" id="hint">Choose any hero — everyone has the power of maths!</p></main>
+<aside class="heroPanel" aria-label="Hero and difficulty selection"><div class="difficultyPanel" role="group" aria-labelledby="difficultyTitle"><p class="difficultyTitle" id="difficultyTitle">Math difficulty</p><div class="difficultyButtons"><button class="difficultyButton" data-difficulty="easy" aria-pressed="true">Easy</button><button class="difficultyButton" data-difficulty="medium" aria-pressed="false">Medium</button><button class="difficultyButton" data-difficulty="hard" aria-pressed="false">Hard</button></div><p class="difficultyHelp" id="difficultyHelp">Addition and subtraction up to 10.</p></div><div class="sectionLabel" id="choose">Choose your hero</div><div class="select" id="heroes"></div></aside><div class="controls hidden" id="controls"><button class="ctrl" id="left">◀ Back</button><button class="ctrl" id="right">▶ Go</button><button class="ctrl jump" id="jump">⬆ JUMP</button></div><p class="hint" id="hint">Choose your hero and maths difficulty, then play!</p></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),canvas=$('canvas'),c=canvas.getContext('2d'),W=960,H=540,G=455;
@@ -123,11 +137,14 @@ function sprite(ctx,i,cx,bottom,maxW,maxH){let a=cells[i];if(!a)return false;con
 function drawPortrait(a,i){if(!a)return;const ctx=a.getContext('2d');ctx.clearRect(0,0,a.width,a.height);sprite(ctx,i,a.width/2,a.height-5,a.width-8,a.height-10)}
 const STAR_TOTAL=10,STAR_TARGET=8,STAR_POINTS=100,MATH_POINTS=200;
 const levels=[{name:'Magic Forest',boss:'Rock Monster',icon:'🪨',sky:['#a4eaea','#e4f7c4'],land:'#487b51',dark:'#1b5146',accent:'#a9e85d'},{name:'Dragon Mountains',boss:'Evil Dragon',icon:'🐉',sky:['#8d87dc','#f2aa99'],land:'#655b94',dark:'#3d385c',accent:'#e9b4fc'},{name:'Snowy Castle',boss:'Gugu Gaga',icon:'🎅',sky:['#647abf','#dbedff'],land:'#849fbc',dark:'#4b5f90',accent:'#edfbff'},{name:'Robot Fortress',boss:'Iron Titan',icon:'🤖',sky:['#202951','#b076bc'],land:'#596c85',dark:'#272b4b',accent:'#bce8ff'}];
+const difficulties={easy:{label:'Easy',help:'Addition and subtraction up to 10.'},medium:{label:'Medium',help:'Bigger sums and subtraction, up to 50.'},hard:{label:'Hard',help:'Times tables from 2 to 12.'}};
+let difficulty='easy';
+function selectDifficulty(value){if(mode!=='menu'||!difficulties[value])return;difficulty=value;document.querySelectorAll('.difficultyButton').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.difficulty===value)));$('difficultyHelp').textContent=difficulties[value].help;$('modeTag').textContent=difficulties[value].label;}
 let auto=false;let mode='menu',hero=0,level=0,stars=0,correct=0,health=3,lives=3,checkpointStars=0,checkpointCorrect=0,activeAnswer=0,questions=0,x=0,y=0,vy=0,last=0,clock=0,objects=[],platforms=[],keys={},jumpQueued=false,hitTimer=0,locked=false,token=0,questionSet=new Set(),end=2600;
 const screen=(id)=>['menu','boss','starGate','retry','win'].forEach(q=>$(q).classList.toggle('hidden',q!==id));
 function select(i){hero=i;document.querySelectorAll('.hero').forEach((b,j)=>{b.classList.toggle('selected',i===j);b.setAttribute('aria-pressed',i===j)})}
-heroes.forEach((h,i)=>{const b=document.createElement('button');b.className='hero';b.innerHTML='<span class="face"><canvas width="160" height="106" aria-hidden="true"></canvas></span><strong>'+h.name+'</strong><small>'+h.sub+'</small>';b.onclick=()=>select(i);$('heroes').append(b)});select(0);
-function setMode(m){mode=m;$('app').dataset.mode=m;token++;locked=false;keys={};$('boss').classList.remove('damage','hit');$('playerHit').classList.add('hidden');auto=false;$('right').textContent='▶ Go';screen(m==='run'?'':m);$('hud').classList.toggle('hidden',m==='menu'||m==='win');$('controls').classList.toggle('hidden',m!=='run');$('choose').classList.toggle('hidden',m==='boss'||m==='win'||m==='retry'||m==='starGate');$('heroes').classList.toggle('hidden',m==='boss'||m==='win'||m==='retry'||m==='starGate');$('hint').textContent=m==='run'?'Jump onto ledges and collect 8 of 10 stars • Arrow keys / Space or on-screen controls':m==='boss'?'Correct answer: damage the boss. Wrong answer: lose one life.':m==='retry'?'Keep trying! You can do it.':m==='starGate'?'The boss unlocks when 8 stars are collected.':m==='win'?'All four bosses defeated!':'Choose any hero — everyone has the power of maths!'}
+heroes.forEach((h,i)=>{const b=document.createElement('button');b.className='hero';b.innerHTML='<span class="face"><canvas width="160" height="106" aria-hidden="true"></canvas></span><strong>'+h.name+'</strong><small>'+h.sub+'</small>';b.onclick=()=>select(i);$('heroes').append(b)});select(0);document.querySelectorAll('.difficultyButton').forEach(b=>b.onclick=()=>selectDifficulty(b.dataset.difficulty));
+function setMode(m){mode=m;$('app').dataset.mode=m;token++;locked=false;keys={};$('boss').classList.remove('damage','hit');$('playerHit').classList.add('hidden');auto=false;$('right').textContent='▶ Go';screen(m==='run'?'':m);$('hud').classList.toggle('hidden',m==='menu'||m==='win');$('controls').classList.toggle('hidden',m!=='run');$('choose').classList.toggle('hidden',m==='boss'||m==='win'||m==='retry'||m==='starGate');$('heroes').classList.toggle('hidden',m==='boss'||m==='win'||m==='retry'||m==='starGate');$('hint').textContent=m==='run'?'Jump onto ledges and collect 8 of 10 stars • Arrow keys / Space or on-screen controls':m==='boss'?'Correct answer: damage the boss. Wrong answer: lose one life.':m==='retry'?'Keep trying! You can do it.':m==='starGate'?'The boss unlocks when 8 stars are collected.':m==='win'?'All four bosses defeated!':'Choose your hero and maths difficulty, then play!'}
 function start(){level=0;stars=0;correct=0;questionSet.clear();beginLevel()}
 function updateLives(){const h=$('heroLives');h.textContent='❤️'.repeat(lives)+'♡'.repeat(3-lives);h.setAttribute('aria-label',lives+' lives remaining');$('lifeHud').classList.toggle('danger',lives<=1)}
 function levelStarCount(){return objects.filter(o=>o.type==='star'&&o.taken).length}
@@ -141,7 +158,7 @@ function beginLevel(){
  const on=(p,xx)=>({type:'star',x:xx,y:G-platforms[p].h-64,taken:false});
  objects=[{type:'star',x:250,y:G-60,taken:false},on(0,510),on(0,620),on(1,760),on(1,865),{type:'star',x:1070,y:G-60,taken:false},on(2,1310),on(3,1530),on(4,1770),on(5,2190)];
  for(let rx of [345,980,1150,1990,2400])objects.push({type:'rock',x:rx,y:G-28,taken:false});
- setMode('run');$('level').textContent=levels[level].name;updateScore();updateProgress()
+ setMode('run');$('levelName').textContent=levels[level].name;$('modeTag').textContent=difficulties[difficulty].label;updateScore();updateProgress()
 }
 function checkGate(){
  let n=levelStarCount();
@@ -160,7 +177,35 @@ $('restartStars').onclick=()=>{if(mode!=='starGate')return;stars=checkpointStars
 function updateProgress(){$('progress').style.width=(Math.min(1,x/end)*100)+'%'}
 function beginBoss(){health=3;setMode('boss');$('bossname').textContent=levels[level].boss;drawPortrait($('bossPortrait'),4+level);newQuestion()}
 function updateBossHealth(){$('hearts').textContent='💜'.repeat(health)+'♡'.repeat(3-health);$('hearts').setAttribute('aria-label','Boss has '+health+' health remaining')}
-function newQuestion(){if(mode!=='boss')return;locked=false;updateBossHealth();$('feedback').textContent='Tap the correct answer!';let a,b,sign,ans,key,tries=0;do{sign=(level>0&&Math.random()<.4)?'−':'+';if(sign==='+'){a=1+Math.floor(Math.random()*8);b=1+Math.floor(Math.random()*(10-a));ans=a+b}else{a=2+Math.floor(Math.random()*9);b=1+Math.floor(Math.random()*a);ans=a-b}key=a+sign+b}while(questionSet.has(key)&&++tries<20);questionSet.add(key);activeAnswer=ans;$('question').textContent=a+' '+sign+' '+b+' = ?';let opts=new Set([ans]);while(opts.size<3){opts.add(Math.max(0,Math.min(10,ans+[-3,-2,-1,1,2,3][Math.floor(Math.random()*6)])))}let choices=[...opts].sort(()=>Math.random()-.5);$('answers').replaceChildren();choices.forEach(n=>{let b=document.createElement('button');b.className='answer';b.textContent=n;b.onclick=()=>answer(b,n===ans);$('answers').append(b)})}
+function randInt(min,max){return min+Math.floor(Math.random()*(max-min+1))}
+function makeMathQuestion(d,world){
+ let a,b,sign,ans;
+ if(d==='hard'){
+  const max=[5,7,9,12][world]||12;
+  a=randInt(2,max);b=randInt(2,max);sign='×';ans=a*b;
+ }else{
+  const max=d==='medium'?([20,30,40,50][world]||50):10;
+  sign=((d==='medium'||world>0)&&Math.random()<0.45)?'−':'+';
+  if(sign==='+'){a=randInt(1,max-1);b=randInt(1,max-a);ans=a+b}
+  else{a=randInt(2,max);b=randInt(1,a);ans=a-b}
+ }
+ return {a,b,sign,ans,key:sign==='−'?a+sign+b:Math.min(a,b)+sign+Math.max(a,b)};
+}
+function makeChoices(q,d){
+ const {a,b,ans}=q;let options=new Set([ans]);
+ let candidates=d==='hard'?[ans-a,ans+a,ans-b,ans+b,ans-1,ans+1,ans-2,ans+2]:[ans-3,ans+3,ans-2,ans+2,ans-1,ans+1];
+ for(let i=candidates.length-1;i>0;i--){let j=randInt(0,i);[candidates[i],candidates[j]]=[candidates[j],candidates[i]]}
+ const max=d==='easy'?10:d==='medium'?50:144;
+ for(let n of candidates){if(n>=0&&n<=max&&Number.isInteger(n))options.add(n);if(options.size===3)break}
+ for(let n=0;options.size<3;n++)if(n<=max)options.add(n);
+ let choices=[...options];for(let i=choices.length-1;i>0;i--){let j=randInt(0,i);[choices[i],choices[j]]=[choices[j],choices[i]]}return choices;
+}
+function newQuestion(){
+ if(mode!=='boss')return;locked=false;updateBossHealth();$('feedback').textContent='Tap the correct answer!';let q,tries=0;
+ do{q=makeMathQuestion(difficulty,level)}while(questionSet.has(q.key)&&++tries<30);
+ questionSet.add(q.key);activeAnswer=q.ans;$('question').textContent=q.a+' '+q.sign+' '+q.b+' = ?';
+ $('answers').replaceChildren();makeChoices(q,difficulty).forEach(n=>{let b=document.createElement('button');b.className='answer';b.textContent=n;b.onclick=()=>answer(b,n===q.ans);$('answers').append(b)})
+}
 function answer(b,yes){
  if(locked||mode!=='boss')return;
  locked=true;
@@ -174,7 +219,7 @@ function answer(b,yes){
  }
  b.classList.add('good');$('boss').classList.remove('hit');void $('boss').offsetWidth;$('boss').classList.add('hit');setTimeout(()=>{if(t===token)$('boss').classList.remove('hit')},580);health--;correct++;updateBossHealth();updateScore();
  $('feedback').textContent=health?'✨ Correct! Maths blast!':'🎉 Boss defeated!';
- setTimeout(()=>{if(t!==token)return;if(health)newQuestion();else if(level<levels.length-1){level++;beginLevel()}else{$('stats').textContent='Score: '+score().toLocaleString('en-US')+'  •  ⭐ '+stars+' stars  •  ✅ '+correct+' correct answers';setMode('win')}},health?650:1050);
+ setTimeout(()=>{if(t!==token)return;if(health)newQuestion();else if(level<levels.length-1){level++;beginLevel()}else{$('stats').textContent=difficulties[difficulty].label+' mode  •  Score: '+score().toLocaleString('en-US')+'  •  ⭐ '+stars+' stars  •  ✅ '+correct+' correct answers';setMode('win')}},health?650:1050);
 }
 $('retryButton').onclick=()=>{if(mode!=='retry')return;stars=checkpointStars;correct=checkpointCorrect;beginLevel()};
 $('start').onclick=start;$('again').onclick=start;$('home').onclick=()=>setMode('menu');
